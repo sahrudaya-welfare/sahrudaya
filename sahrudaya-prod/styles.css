@@ -1163,6 +1163,167 @@ p {
 }
 
 /* ==========================================================================
+   Moments of Service - Automatic Horizontal Scrolling Reel
+   ========================================================================== */
+
+.moments-reel-container {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 0 1.25rem;
+}
+
+/* Subtle edge fade gradient mask */
+.moments-reel-container::before,
+.moments-reel-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.moments-reel-container::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-page) 0%, rgba(251, 252, 247, 0) 100%);
+}
+
+.moments-reel-container::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-page) 0%, rgba(251, 252, 247, 0) 100%);
+}
+
+.moments-reel-track {
+  display: flex;
+  gap: 1.35rem;
+  width: max-content;
+  animation: scrollReel 45s linear infinite;
+  will-change: transform;
+}
+
+.moments-reel-container:hover .moments-reel-track {
+  animation-play-state: paused;
+}
+
+@keyframes scrollReel {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.reel-card {
+  flex: 0 0 340px;
+  width: 340px;
+  height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: #17392e;
+  box-shadow: 0 12px 28px rgba(23, 57, 46, 0.12),
+              0 3px 8px rgba(0, 0, 0, 0.05);
+  border: 1.5px solid rgba(36, 75, 60, 0.12);
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+  text-decoration: none;
+  display: block;
+  user-select: none;
+}
+
+.reel-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 42px rgba(23, 57, 46, 0.22),
+              0 6px 14px rgba(195, 143, 69, 0.2);
+  border-color: var(--gold);
+  z-index: 6;
+}
+
+.reel-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.reel-card:hover img {
+  transform: scale(1.06);
+}
+
+.reel-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(15, 34, 28, 0.25) 45%, rgba(10, 26, 20, 0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.1rem 1.2rem;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.reel-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+  width: fit-content;
+  margin-bottom: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.reel-card-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 17.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  margin: 0 0 3px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.reel-card-sub {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.35;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mobile responsiveness for horizontal reel */
+@media (max-width: 600px) {
+  .reel-card {
+    flex: 0 0 270px;
+    width: 270px;
+    height: 200px;
+  }
+  .reel-card-title {
+    font-size: 15.5px;
+  }
+  .moments-reel-container::before,
+  .moments-reel-container::after {
+    width: 40px;
+  }
+}
+
+/* ==========================================================================
    Membership Section (WeHive Featured Plan Style)
    ========================================================================== */
 
