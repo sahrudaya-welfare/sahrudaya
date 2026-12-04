@@ -17,7 +17,142 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261126-reel" />
+  <style>
+    /* Critical Reel Inline Styles (Ensures immediate, un-cached rendering) */
+    .moments-reel-container {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      padding: 0.75rem 0 1.25rem;
+    }
+    .moments-reel-container::before,
+    .moments-reel-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 90px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .moments-reel-container::before {
+      left: 0;
+      background: linear-gradient(to right, #fbfcf7 0%, rgba(251, 252, 247, 0) 100%);
+    }
+    .moments-reel-container::after {
+      right: 0;
+      background: linear-gradient(to left, #fbfcf7 0%, rgba(251, 252, 247, 0) 100%);
+    }
+    .moments-reel-track {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 1.35rem;
+      width: max-content;
+      animation: scrollReel 45s linear infinite;
+      will-change: transform;
+    }
+    .moments-reel-container:hover .moments-reel-track {
+      animation-play-state: paused;
+    }
+    @keyframes scrollReel {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .reel-card {
+      flex: 0 0 340px;
+      width: 340px;
+      height: 240px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #17392e;
+      box-shadow: 0 12px 28px rgba(23, 57, 46, 0.12), 0 3px 8px rgba(0, 0, 0, 0.05);
+      border: 1.5px solid rgba(36, 75, 60, 0.12);
+      transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      text-decoration: none;
+      display: block;
+      user-select: none;
+    }
+    .reel-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 42px rgba(23, 57, 46, 0.22), 0 6px 14px rgba(195, 143, 69, 0.2);
+      border-color: #c38f45;
+      z-index: 6;
+    }
+    .reel-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .reel-card:hover img {
+      transform: scale(1.06);
+    }
+    .reel-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(15, 34, 28, 0.25) 45%, rgba(10, 26, 20, 0.92) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.1rem 1.2rem;
+      color: #ffffff;
+      pointer-events: none;
+    }
+    .reel-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      width: fit-content;
+      margin-bottom: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    .reel-card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+      margin: 0 0 3px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+    .reel-card-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.35;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 600px) {
+      .reel-card {
+        flex: 0 0 270px;
+        width: 270px;
+        height: 200px;
+      }
+      .reel-card-title {
+        font-size: 15.5px;
+      }
+      .moments-reel-container::before,
+      .moments-reel-container::after {
+        width: 40px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -168,36 +303,249 @@
     </section>
 
     <!-- =======================================================================
-         Moments of Service (WeHive Slider Frame)
+         Moments of Service (Automatic Horizontal Scrolling Reel)
          ======================================================================= -->
-    <section id="images" class="section fade-in">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-meta">Our Work</span>
+    <section id="images" class="section" style="padding-bottom: 2rem; overflow: hidden;">
+      <div class="container" style="margin-bottom: 1.25rem;">
+        <div class="section-header" style="margin-bottom: 0;">
+          <span class="section-meta">Our Visual Journey</span>
           <h2>Moments of Service</h2>
-          <p>Real moments from the people, students, and communities we are here to serve.</p>
+          <p>A continuous stream of grassroots service, student education, and community impact across nearly two decades. Hover any photo to pause.</p>
         </div>
-        <div class="gallery-grid">
-          <article class="gallery-card">
-            <div class="gallery-viewer" id="gallery-viewer" tabindex="0" role="region" aria-roledescription="carousel"
-              aria-label="Moments of service gallery">
-              <div class="gallery-track" id="gallery-track"></div>
-              <button type="button" class="gallery-arrow gallery-arrow-prev" id="gallery-prev"
-                aria-label="Previous image">&#10094;</button>
-              <button type="button" class="gallery-arrow gallery-arrow-next" id="gallery-next"
-                aria-label="Next image">&#10095;</button>
+      </div>
+
+      <div class="moments-reel-container" aria-label="Moments of Service continuous reel">
+        <div class="moments-reel-track">
+          <!-- Item 1: 2026 Grant Handover -->
+          <a href="moments-of-service.html#year-2026" class="reel-card" title="Sri Saraswathi Shishu Mandir Sponsorship">
+            <img src="IMG20261031115335.webp" alt="Sri Saraswathi Shishu Mandir Sponsorship" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2026</span>
+              <h3 class="reel-card-title">Sri Saraswathi Shishu Mandir</h3>
+              <p class="reel-card-sub">Institutional grant &amp; cheque handover</p>
             </div>
-            <div class="gallery-controls">
-              <div class="gallery-dots" id="gallery-dots" aria-label="Slide navigation"></div>
-              <span class="gallery-counter" id="gallery-counter"></span>
+          </a>
+          <!-- Item 2: 2026 Courtyard Assembly -->
+          <a href="moments-of-service.html#year-2026" class="reel-card" title="Student Assembly & Motivation Forum">
+            <img src="IMG20261031120056.webp" alt="Student Assembly &amp; Motivation Forum" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2026</span>
+              <h3 class="reel-card-title">Courtyard Student Assembly</h3>
+              <p class="reel-card-sub">Student motivation &amp; guidance forum</p>
             </div>
-          </article>
-        </div>
-        <div style="text-align: center; margin-top: 1.25rem;">
-          <a href="/moments-of-service.html" class="btn-secondary" style="font-size: 13.5px; height: 40px; padding: 0 20px;">
-            View Complete Year-Wise Archives &rarr;
+          </a>
+          <!-- Item 3: 2026 Kits -->
+          <a href="moments-of-service.html#year-2026" class="reel-card" title="Course Kits Distribution">
+            <img src="IMG20261031120439.webp" alt="Course Kits &amp; Materials Distribution" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2026</span>
+              <h3 class="reel-card-title">Course Kits &amp; Supplies</h3>
+              <p class="reel-card-sub">Learning materials &amp; school supplies</p>
+            </div>
+          </a>
+          <!-- Item 4: 2026 Merit Felicitations -->
+          <a href="moments-of-service.html#year-2026" class="reel-card" title="Student Merit Felicitation">
+            <img src="IMG20261031121754.webp" alt="Student Academic Merit Felicitation" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2026</span>
+              <h3 class="reel-card-title">Academic Merit Awards</h3>
+              <p class="reel-card-sub">Student felicitation &amp; certificate honors</p>
+            </div>
+          </a>
+          <!-- Item 5: 2022 Books -->
+          <a href="moments-of-service.html#year-2022" class="reel-card" title="Educational Outreach Drive">
+            <img src="photos/2022/IMG_20221120_115104.jpg" alt="Educational Outreach Drive" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2022</span>
+              <h3 class="reel-card-title">Community Education Drive</h3>
+              <p class="reel-card-sub">Course books &amp; geometry kits handover</p>
+            </div>
+          </a>
+          <!-- Item 6: 2022 Honors -->
+          <a href="moments-of-service.html#year-2022" class="reel-card" title="Student Encouragement Honors">
+            <img src="photos/2022/IMG_20221120_120446.jpg" alt="Student Encouragement Honors" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2022</span>
+              <h3 class="reel-card-title">Student Perseverance Honors</h3>
+              <p class="reel-card-sub">Academic encouragement &amp; community support</p>
+            </div>
+          </a>
+          <!-- Item 7: 2021 School Recovery -->
+          <a href="moments-of-service.html#year-2021" class="reel-card" title="Pandemic Recovery School Drive">
+            <img src="photos/2021/20210304_102606.jpg" alt="Pandemic Recovery School Drive" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2021</span>
+              <h3 class="reel-card-title">Post-Pandemic School Support</h3>
+              <p class="reel-card-sub">Direct student courseware distribution</p>
+            </div>
+          </a>
+          <!-- Item 8: 2020 Child Welfare -->
+          <a href="moments-of-service.html#year-2020" class="reel-card" title="Live2gether Vasista Child Care">
+            <img src="photos/2020/Live2gether_Vasista_1_2020.jpg" alt="Live2gether Vasista Child Care" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2020</span>
+              <h3 class="reel-card-title">Child Welfare &amp; Health Packs</h3>
+              <p class="reel-card-sub">Nutritional support during pandemic times</p>
+            </div>
+          </a>
+          <!-- Item 9: 2018 Youth Recognition -->
+          <a href="moments-of-service.html#year-2018" class="reel-card" title="Annual Youth Welfare Assembly">
+            <img src="photos/2018/Live2gether_2018.jpg" alt="Annual Youth Welfare Assembly" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2018</span>
+              <h3 class="reel-card-title">Youth Welfare Assembly</h3>
+              <p class="reel-card-sub">Educational stipends &amp; community bonding</p>
+            </div>
+          </a>
+          <!-- Item 10: 2016 Adarana Support -->
+          <a href="moments-of-service.html#year-2016" class="reel-card" title="Adarana Student Support">
+            <img src="photos/2016/Adarana_2016.jpg" alt="Adarana Student Support" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2016</span>
+              <h3 class="reel-card-title">Adarana Support Drive</h3>
+              <p class="reel-card-sub">Student welfare &amp; academic aid</p>
+            </div>
+          </a>
+          <!-- Item 11: 2013 Give Hope -->
+          <a href="moments-of-service.html#year-2013" class="reel-card" title="Give Hope Foundation Collaboration">
+            <img src="photos/2013/GiveHope_2013.jpg" alt="Give Hope Foundation Collaboration" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2013</span>
+              <h3 class="reel-card-title">Give Hope Collaboration</h3>
+              <p class="reel-card-sub">Long-term student sponsorships</p>
+            </div>
+          </a>
+          <!-- Item 12: 2009 Ananda Marga -->
+          <a href="moments-of-service.html#year-2009" class="reel-card" title="Ananda Marga School Transformation">
+            <img src="photos/2009/Ananda%20Marga_Books_13.JPG" alt="Ananda Marga School Transformation" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2009</span>
+              <h3 class="reel-card-title">Ananda Marga Transformation</h3>
+              <p class="reel-card-sub">Classroom libraries &amp; tuition grants</p>
+            </div>
+          </a>
+          <!-- Item 13: 2007 Home for the Blind -->
+          <a href="moments-of-service.html#year-2007" class="reel-card" title="Home for the Blind Foundational Mission">
+            <img src="photos/2007/Home%20for%20the%20blind_13.jpg" alt="Home for the Blind Foundational Mission" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2007</span>
+              <h3 class="reel-card-title">Home for the Blind Mission</h3>
+              <p class="reel-card-sub">Inaugural assistive aid &amp; companionship</p>
+            </div>
+          </a>
+
+          <!-- Cloned Duplicate Sequence for Infinite Seamless Looping -->
+          <a href="moments-of-service.html#year-2026" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="IMG20261031115335.webp" alt="Sri Saraswathi Shishu Mandir Sponsorship" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2026</span>
+              <h3 class="reel-card-title">Sri Saraswathi Shishu Mandir</h3>
+              <p class="reel-card-sub">Institutional grant &amp; cheque handover</p>
+            </div>
+          </a>
+          <a href="moments-of-service.html#year-2026" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="IMG20261031120056.webp" alt="Student Assembly &amp; Motivation Forum" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2026</span>
+              <h3 class="reel-card-title">Courtyard Student Assembly</h3>
+              <p class="reel-card-sub">Student motivation &amp; guidance forum</p>
+            </div>
+          </a>
+          <a href="moments-of-service.html#year-2026" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="IMG20261031120439.webp" alt="Course Kits &amp; Materials Distribution" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2026</span>
+              <h3 class="reel-card-title">Course Kits &amp; Supplies</h3>
+              <p class="reel-card-sub">Learning kits &amp; school supplies</p>
+            </div>
+          </a>
+          <a href="moments-of-service.html#year-2026" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="IMG20261031121754.webp" alt="Student Academic Merit Felicitation" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2026</span>
+              <h3 class="reel-card-title">Academic Merit Awards</h3>
+              <p class="reel-card-sub">Student felicitation &amp; certificate honors</p>
+            </div>
+          </a>
+          <a href="moments-of-service.html#year-2022" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="photos/2022/IMG_20221120_115104.jpg" alt="Educational Outreach Drive" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2022</span>
+              <h3 class="reel-card-title">Community Education Drive</h3>
+              <p class="reel-card-sub">Course books &amp; geometry kits handover</p>
+            </div>
+          </a>
+          <a href="moments-of-service.html#year-2022" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="photos/2022/IMG_20221120_120446.jpg" alt="Student Encouragement Honors" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2022</span>
+              <h3 class="reel-card-title">Student Perseverance Honors</h3>
+              <p class="reel-card-sub">Academic encouragement &amp; community support</p>
+            </div>
+          </a>
+          <a href="moments-of-service.html#year-2021" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="photos/2021/20210304_102606.jpg" alt="Pandemic Recovery School Drive" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2021</span>
+              <h3 class="reel-card-title">Post-Pandemic School Support</h3>
+              <p class="reel-card-sub">Direct student courseware distribution</p>
+            </div>
+          </a>
+          <a href="moments-of-service.html#year-2020" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="photos/2020/Live2gether_Vasista_1_2020.jpg" alt="Live2gether Vasista Child Care" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2020</span>
+              <h3 class="reel-card-title">Child Welfare &amp; Health Packs</h3>
+              <p class="reel-card-sub">Nutritional support during pandemic times</p>
+            </div>
+          </a>
+          <a href="moments-of-service.html#year-2018" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="photos/2018/Live2gether_2018.jpg" alt="Annual Youth Welfare Assembly" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2018</span>
+              <h3 class="reel-card-title">Youth Welfare Assembly</h3>
+              <p class="reel-card-sub">Educational stipends &amp; community bonding</p>
+            </div>
+          </a>
+          <a href="moments-of-service.html#year-2016" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="photos/2016/Adarana_2016.jpg" alt="Adarana Student Support" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2016</span>
+              <h3 class="reel-card-title">Adarana Support Drive</h3>
+              <p class="reel-card-sub">Student welfare &amp; academic aid</p>
+            </div>
+          </a>
+          <a href="moments-of-service.html#year-2013" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="photos/2013/GiveHope_2013.jpg" alt="Give Hope Foundation Collaboration" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2013</span>
+              <h3 class="reel-card-title">Give Hope Collaboration</h3>
+              <p class="reel-card-sub">Long-term student sponsorships</p>
+            </div>
+          </a>
+          <a href="moments-of-service.html#year-2009" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="photos/2009/Ananda%20Marga_Books_13.JPG" alt="Ananda Marga School Transformation" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2009</span>
+              <h3 class="reel-card-title">Ananda Marga Transformation</h3>
+              <p class="reel-card-sub">Classroom libraries &amp; tuition grants</p>
+            </div>
+          </a>
+          <a href="moments-of-service.html#year-2007" class="reel-card" aria-hidden="true" tabindex="-1">
+            <img src="photos/2007/Home%20for%20the%20blind_13.jpg" alt="Home for the Blind Foundational Mission" loading="lazy" />
+            <div class="reel-card-overlay">
+              <span class="reel-card-badge">&#128197; Year 2007</span>
+              <h3 class="reel-card-title">Home for the Blind Mission</h3>
+              <p class="reel-card-sub">Inaugural assistive aid &amp; companionship</p>
+            </div>
           </a>
         </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 1.5rem;">
+        <a href="moments-of-service.html" class="btn-secondary" style="font-size: 13.5px; height: 42px; padding: 0 24px;">
+          View Complete Year-Wise Archives (47+ Moments) &rarr;
+        </a>
       </div>
     </section>
 
@@ -351,7 +699,7 @@
           </div>
           <div>
             <div class="social-links">
-              <a href="#" aria-label="LinkedIn">in</a>
+              <a href="https://www.linkedin.com/company/sahrudaya-welfare-association/home/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
               <a href="#" aria-label="Twitter">tw</a>
               <a href="#" aria-label="Instagram">ig</a>
             </div>
@@ -434,7 +782,7 @@
           <a href="/admin-login.html">Admin Portal</a>
         </div>
         <div class="social-links">
-          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="https://www.linkedin.com/company/sahrudaya-welfare-association/home/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
           <a href="#" aria-label="Twitter">tw</a>
           <a href="#" aria-label="Instagram">ig</a>
         </div>
@@ -532,269 +880,6 @@
       }
     });
 
-    // Moments of Service Gallery & Smooth Touch/Drag Slider
-    const galleryViewer = document.getElementById('gallery-viewer');
-    const galleryTrack = document.getElementById('gallery-track');
-    const galleryPrev = document.getElementById('gallery-prev');
-    const galleryNext = document.getElementById('gallery-next');
-    const galleryDots = document.getElementById('gallery-dots');
-    const galleryCounter = document.getElementById('gallery-counter');
-
-    const embeddedGalleryImages = [
-      'IMG20261031115335.webp',
-      'IMG20261031120056.webp',
-      'IMG20261031120439.webp',
-      'IMG20261031121754.webp'
-    ];
-
-    let galleryImages = [...embeddedGalleryImages];
-    let gallerySignature = galleryImages.join('|');
-    let trackIndex = 1;
-    let isHovered = false;
-    let isDragging = false;
-    let isTransitioning = false;
-    let dragStartX = 0;
-    let dragDeltaX = 0;
-    let activePointerId = null;
-    let autoSlideTimer = null;
-    let wrapFallbackTimer = null;
-
-    function createSlideElement(imageUrl, altText) {
-      const slide = document.createElement('div');
-      slide.className = 'gallery-slide';
-
-      const main = document.createElement('img');
-      main.className = 'gallery-slide-main';
-      main.src = imageUrl;
-      main.alt = altText || 'Moment of Service';
-      main.loading = 'lazy';
-
-      slide.appendChild(main);
-      return slide;
-    }
-
-    function renderGalleryDots() {
-      if (!galleryDots) return;
-      galleryDots.innerHTML = '';
-      const count = galleryImages.length;
-      if (count <= 1) return;
-
-      const activeRealIndex = (trackIndex - 1 + count) % count;
-      for (let i = 0; i < count; i += 1) {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = `gallery-dot${i === activeRealIndex ? ' active' : ''}`;
-        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-        dot.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          if (isTransitioning) return;
-          trackIndex = i + 1;
-          applyTrackTransform(true, 0);
-          updateGalleryUI();
-          startAutoSlide();
-        });
-        galleryDots.appendChild(dot);
-      }
-    }
-
-    function updateGalleryUI() {
-      const count = galleryImages.length;
-      if (!count) return;
-      const activeRealIndex = (trackIndex - 1 + count) % count;
-      if (galleryCounter) {
-        galleryCounter.textContent = `${activeRealIndex + 1} / ${count}`;
-      }
-      if (galleryDots) {
-        const dots = galleryDots.querySelectorAll('.gallery-dot');
-        dots.forEach((dot, idx) => {
-          dot.classList.toggle('active', idx === activeRealIndex);
-        });
-      }
-    }
-
-    function applyTrackTransform(withTransition = true, offsetPx = 0) {
-      if (!galleryTrack) return;
-      galleryTrack.style.transition = withTransition ? 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
-      galleryTrack.style.transform = `translateX(calc(-${trackIndex * 100}% + ${offsetPx}px))`;
-    }
-
-    function stepSlide(direction = 1) {
-      const count = galleryImages.length;
-      if (count <= 1 || isTransitioning) return;
-      isTransitioning = true;
-      trackIndex += direction;
-      applyTrackTransform(true, 0);
-      updateGalleryUI();
-
-      clearTimeout(wrapFallbackTimer);
-      wrapFallbackTimer = setTimeout(() => {
-        handleTrackBoundary();
-        isTransitioning = false;
-      }, 480);
-    }
-
-    function handleTrackBoundary() {
-      const count = galleryImages.length;
-      if (count <= 1) return;
-      if (trackIndex >= count + 1) {
-        trackIndex = 1;
-        applyTrackTransform(false, 0);
-        updateGalleryUI();
-      } else if (trackIndex <= 0) {
-        trackIndex = count;
-        applyTrackTransform(false, 0);
-        updateGalleryUI();
-      }
-      isTransitioning = false;
-    }
-
-    if (galleryTrack) {
-      galleryTrack.addEventListener('transitionend', (e) => {
-        if (e.target === galleryTrack) {
-          handleTrackBoundary();
-        }
-      });
-    }
-
-    function renderGalleryTrack() {
-      if (!galleryTrack || !galleryViewer) return;
-      galleryTrack.innerHTML = '';
-      const count = galleryImages.length;
-      if (!count) return;
-
-      if (count === 1) {
-        galleryTrack.appendChild(createSlideElement(galleryImages[0], 'Moments of Service'));
-        trackIndex = 0;
-        applyTrackTransform(false, 0);
-        updateGalleryUI();
-        if (galleryPrev) galleryPrev.style.display = 'none';
-        if (galleryNext) galleryNext.style.display = 'none';
-        return;
-      }
-
-      if (galleryPrev) galleryPrev.style.display = 'flex';
-      if (galleryNext) galleryNext.style.display = 'flex';
-
-      // Clones for seamless infinite looping
-      const firstClone = createSlideElement(galleryImages[0], 'Moments of Service (clone)');
-      const lastClone = createSlideElement(galleryImages[count - 1], 'Moments of Service (clone)');
-
-      galleryTrack.appendChild(lastClone);
-      galleryImages.forEach((img, idx) => {
-        galleryTrack.appendChild(createSlideElement(img, `Moment of Service ${idx + 1}`));
-      });
-      galleryTrack.appendChild(firstClone);
-
-      trackIndex = 1;
-      applyTrackTransform(false, 0);
-      renderGalleryDots();
-      updateGalleryUI();
-      startAutoSlide();
-    }
-
-    function startAutoSlide() {
-      clearInterval(autoSlideTimer);
-      if (galleryImages.length <= 1) return;
-      autoSlideTimer = setInterval(() => {
-        if (!isHovered && !isDragging && !isTransitioning) {
-          stepSlide(1);
-        }
-      }, 2800);
-    }
-
-    // Button event listeners with full isolation from container drag handlers
-    if (galleryPrev) {
-      const onPrev = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        stepSlide(-1);
-        startAutoSlide();
-      };
-      galleryPrev.addEventListener('pointerdown', (e) => e.stopPropagation());
-      galleryPrev.addEventListener('mousedown', (e) => e.stopPropagation());
-      galleryPrev.addEventListener('click', onPrev);
-    }
-
-    if (galleryNext) {
-      const onNext = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        stepSlide(1);
-        startAutoSlide();
-      };
-      galleryNext.addEventListener('pointerdown', (e) => e.stopPropagation());
-      galleryNext.addEventListener('mousedown', (e) => e.stopPropagation());
-      galleryNext.addEventListener('click', onNext);
-    }
-
-    galleryViewer.addEventListener('mouseenter', () => { isHovered = true; });
-    galleryViewer.addEventListener('mouseleave', () => { isHovered = false; });
-
-    // Keyboard navigation
-    galleryViewer.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') {
-        stepSlide(-1);
-        startAutoSlide();
-      } else if (e.key === 'ArrowRight') {
-        stepSlide(1);
-        startAutoSlide();
-      }
-    });
-
-    // Pause on hidden document tab, resume on visible
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        clearInterval(autoSlideTimer);
-      } else {
-        startAutoSlide();
-      }
-    });
-
-    // Pointer Dragging for Touch/Mouse (safely ignoring arrow and control buttons)
-    galleryViewer.addEventListener('pointerdown', (event) => {
-      if (galleryImages.length <= 1) return;
-      if (event.target.closest('.gallery-arrow') || event.target.closest('.gallery-controls')) {
-        return;
-      }
-      isDragging = true;
-      dragStartX = event.clientX;
-      dragDeltaX = 0;
-      activePointerId = event.pointerId;
-      try {
-        galleryViewer.setPointerCapture(event.pointerId);
-      } catch (_) { }
-      applyTrackTransform(false, 0);
-    });
-
-    galleryViewer.addEventListener('pointermove', (event) => {
-      if (!isDragging || event.pointerId !== activePointerId) return;
-      dragDeltaX = event.clientX - dragStartX;
-      applyTrackTransform(false, dragDeltaX);
-    });
-
-    function finishDrag(event) {
-      if (!isDragging || event.pointerId !== activePointerId) return;
-      isDragging = false;
-      try {
-        galleryViewer.releasePointerCapture(event.pointerId);
-      } catch (_) { }
-      const threshold = Math.min(80, galleryViewer.clientWidth * 0.15);
-      if (dragDeltaX < -threshold) {
-        stepSlide(1);
-      } else if (dragDeltaX > threshold) {
-        stepSlide(-1);
-      } else {
-        applyTrackTransform(true, 0);
-      }
-      activePointerId = null;
-      dragDeltaX = 0;
-      startAutoSlide();
-    }
-
-    galleryViewer.addEventListener('pointerup', finishDrag);
-    galleryViewer.addEventListener('pointercancel', finishDrag);
-
     // Application Settings Loader from Backend
     async function loadAppSettings() {
       try {
@@ -823,7 +908,6 @@
       }
     }
 
-    renderGalleryTrack();
     loadAppSettings();
 
     // Dynamic Member Session Handling in Navigation & Membership Card
